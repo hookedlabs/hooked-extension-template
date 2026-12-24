@@ -25,6 +25,21 @@ test('the form adds a note, the button deletes it', () => {
   assert.deepEqual(store.read(), []);
 });
 
+test('the list lets you pick notes and delete them together', () => {
+  const store = memoryStore();
+  exampleAddTwo(store);
+  const list = pageView({ notes: store.read(), greeting: '' }).children.at(-1);
+  assert.equal(list.select.id, 'notes');
+  const [a, b] = store.read();
+  assert.deepEqual(pageAction({ op: 'delete-selected', selected: [a.id] }, store), { flash: '1 note(s) deleted' });
+  assert.deepEqual(store.read().map((n) => n.id), [b.id]);
+});
+
+function exampleAddTwo(store) {
+  pageAction({ op: 'add', form: { text: 'one' } }, store);
+  store.write([{ ...store.read()[0], id: 'other' }, ...store.read()]);
+}
+
 test('an unknown op is an error, not a crash', () => {
   assert.match(pageAction({ op: 'nope' }, memoryStore()).error, /unknown op/);
 });
