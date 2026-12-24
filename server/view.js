@@ -14,7 +14,7 @@ export function pageView({ notes, greeting }) {
     type: 'column',
     refresh: 30,
     children: [
-      { type: 'text', text: greeting, tone: 'muted' },
+      { type: 'text', value: greeting, tone: 'muted' },
       { type: 'section', title: 'New note' },
       {
         type: 'form',
@@ -26,6 +26,11 @@ export function pageView({ notes, greeting }) {
       notes.length
         ? {
           type: 'list',
+          // Checkboxes on the items, and actions on the picked ones: the post gets `selected`.
+          select: {
+            id: 'notes',
+            actions: [button('Delete selected', post({ op: 'delete-selected' }, { confirm: 'Delete the selected notes?' }), { tone: 'danger' })],
+          },
           items: notes.map((n) => ({
             key: n.id,
             title: n.text,
@@ -52,6 +57,11 @@ export function pageAction(body, store) {
     case 'delete':
       store.write(removeNote(notes, body.id));
       return { flash: 'Note deleted' };
+    case 'delete-selected': {
+      const picked = new Set(Array.isArray(body.selected) ? body.selected : []);
+      store.write(notes.filter((n) => !picked.has(n.id)));
+      return { flash: `${picked.size} note(s) deleted` };
+    }
     default:
       return { error: `unknown op ${body?.op}` };
   }

@@ -12,7 +12,10 @@ import { pageView, pageAction } from './server/view.js';
 import { addNote } from './lib/notes.js';
 
 export default (ctx) => {
-  const store = createStore(ctx.hookedDir);
+  const base = createStore(ctx.hookedDir);
+  // Every write updates the count next to the page. `?.`: a hooked older than ctx.setBadge
+  // still loads the extension.
+  const store = { read: base.read, write: (notes) => { base.write(notes); ctx.setBadge?.({ count: notes.length }); } };
   const greeting = () => ctx.settings()['example.greeting'] || 'Hello from an extension';
   return {
     '': {
@@ -34,6 +37,8 @@ export default (ctx) => {
         const notes = addNote(store.read(), `Note on session ${String(sessionId || '').slice(0, 8)}`);
         notes[0].session = sessionId || null;
         store.write(notes);
+        // A system notification in the apps; a click opens the page.
+        ctx.notify?.({ key: notes[0].id, title: 'Note added', body: notes[0].text, open: { view: '' } });
         return ctx.json({ flash: 'Note added', open: { page: 'example' } });
       },
     },
