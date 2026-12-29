@@ -33,7 +33,8 @@ The template is a small working extension, Example. It has:
    HOOKED_CHECKOUT=../hooked npm run check
    ```
 
-5. Replace the notes with what your extension does.
+5. Replace the notes with what your extension does, in the README for users and in `AGENTS.md`
+   for whoever changes it.
 
 ## Install it in hooked
 
@@ -67,15 +68,9 @@ The full contract is in hooked's [docs/extensions.md](https://github.com/hookedl
 
 ## Rules
 
-- An extension imports only `node:` modules and its own files. hooked refuses any other import,
-  and it does not install dependencies. If you need a library, bundle it into a file of the
-  extension.
-- The extension runs inside hooked, with access to every session and to the disk. Keep background
-  work cheap, and make `stop()` undo what `start()` did.
-- The desktop page must be a declarative view (`desktop.view`). A native page needs code in the
-  desktop app, which an extension from git cannot bring.
-- Android does not draw declarative views yet: the page shows on the desktop and web apps only.
-- Keep the data of the extension in its own folder under `ctx.hookedDir`.
+The rules every extension follows are in [AGENTS.md](AGENTS.md). It comes with the template, so your
+repository has it too: keep its common block as it is, and fill its last two sections with what is
+specific to your extension.
 
 ## CI
 
