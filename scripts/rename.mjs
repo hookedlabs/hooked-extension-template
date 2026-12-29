@@ -13,7 +13,7 @@ if (!/^[a-z][a-z0-9-]{1,39}$/.test(id || '') || !label) {
   process.exit(1);
 }
 const root = path.resolve(import.meta.dirname, '..');
-const files = ['extension.json', 'settings.json', 'package.json', 'api.js', 'tools.cjs', 'README.md', 'server/store.js', 'server/view.js', 'test/view.test.mjs'];
+const files = ['extension.json', 'settings.json', 'package.json', 'api.js', 'tools.cjs', 'README.md', 'AGENTS.md', 'server/store.js', 'server/view.js', 'test/view.test.mjs'];
 const camel = id.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 for (const rel of files) {
   const file = path.join(root, rel);
